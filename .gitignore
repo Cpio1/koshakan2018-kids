@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.env*.local
+npm-debug.log*
+
+# генерируются скриптом scripts/prepare-assets.mjs
+public/images/gallery/_optimized/
+public/images/main/_optimized/

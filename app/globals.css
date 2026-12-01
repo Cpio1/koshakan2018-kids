@@ -1,0 +1,300 @@
+@import "tailwindcss";
+
+/* Сайт существует только в светлой теме: dark-вариант привязан к несуществующему классу. */
+@custom-variant dark (&:where(.__dark-theme-disabled, .__dark-theme-disabled *));
+
+@theme {
+  --font-sans: "Nunito Variable", "Nunito", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  --font-display: "Comfortaa Variable", "Comfortaa", "Nunito Variable", ui-rounded, sans-serif;
+  --font-hand: "Caveat", "Comfortaa Variable", cursive;
+
+  /* Палитра «Весёлая ферма» */
+  --color-sky: #87ceeb;
+  --color-sky-soft: #e4f5fc;
+  --color-sky-deep: #1f74a0;
+  --color-grass: #85c95d;
+  --color-grass-deep: #3f8a26;
+  --color-mint: #ddf5c8;
+  --color-sun: #ffd65a;
+  --color-sun-soft: #fff3c9;
+  --color-sun-deep: #9a6a00;
+  --color-orange: #ffad66;
+  --color-orange-soft: #ffe8d3;
+  --color-orange-deep: #c25a12;
+  --color-cream: #fff8e7;
+  --color-ink: #294936;
+  --color-ink-soft: #4b6656;
+  --color-pink: #ff8fab;
+  --color-wa: #1d9b50;
+
+  --animate-none: none;
+}
+
+:root {
+  color-scheme: light only;
+  --header-h: 64px;
+}
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 80px;
+  }
+}
+
+html {
+  color-scheme: light only;
+  scroll-padding-top: var(--header-h);
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+  background: var(--color-cream);
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html.scroll-locked,
+html.scroll-locked body {
+  overflow: hidden;
+}
+html.scroll-locked body {
+  overscroll-behavior: none;
+}
+
+::selection {
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-sky-deep);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* Декоративные элементы — позади контента, не мешают кликам и не влияют на размеры */
+.deco {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* Высота разделов на десктопе: один экран минус шапка (с учётом svh/dvh) */
+@media (min-width: 1024px) {
+  .section-screen {
+    min-height: calc(100vh - var(--header-h));
+    min-height: calc(100svh - var(--header-h));
+  }
+}
+.hero-screen {
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100svh - var(--header-h));
+}
+
+/* Адаптивная типографика */
+.text-h1 {
+  font-size: clamp(1.9rem, 1.2rem + 3vw, 3.9rem);
+  line-height: 1.08;
+}
+.text-h2 {
+  font-size: clamp(1.55rem, 1.1rem + 1.8vw, 2.6rem);
+  line-height: 1.12;
+}
+.text-hand {
+  font-family: var(--font-hand);
+  font-weight: 700;
+}
+
+/* Органичные скругления карточек */
+.blob-a {
+  border-radius: 34px 18px 34px 18px / 26px 26px 22px 22px;
+}
+.blob-b {
+  border-radius: 18px 34px 18px 34px / 26px 22px 26px 22px;
+}
+.blob-frame {
+  border-radius: 46% 54% 44% 56% / 52% 46% 54% 48%;
+}
+
+.paper {
+  background: rgb(255 255 255 / 0.86);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 10px 30px -12px rgb(41 73 54 / 0.25);
+}
+
+/* ---------- Анимации ---------- */
+@keyframes drift {
+  from {
+    transform: translate3d(-6%, 0, 0);
+  }
+  to {
+    transform: translate3d(6%, 0, 0);
+  }
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) rotate(1.5deg);
+  }
+}
+@keyframes hop {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+  30% {
+    transform: translate3d(0, -12px, 0) rotate(-4deg);
+  }
+  60% {
+    transform: translate3d(0, 0, 0) rotate(3deg);
+  }
+}
+@keyframes flutter {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-8deg);
+  }
+  25% {
+    transform: translate3d(10px, -8px, 0) rotate(6deg);
+  }
+  50% {
+    transform: translate3d(18px, 2px, 0) rotate(-4deg);
+  }
+  75% {
+    transform: translate3d(6px, 8px, 0) rotate(8deg);
+  }
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes float-note {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(6deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+}
+
+.anim-drift {
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.anim-drift-slow {
+  animation: drift 26s ease-in-out infinite alternate-reverse;
+}
+.anim-sway {
+  animation: sway 4.5s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.anim-bob {
+  animation: bob 4s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.anim-hop {
+  animation: hop 2.8s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.anim-flutter {
+  animation: flutter 7s ease-in-out infinite;
+}
+.anim-twinkle {
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+.anim-spin-slow {
+  animation: spin-slow 60s linear infinite;
+}
+.anim-note {
+  animation: float-note 3.6s ease-in-out infinite;
+}
+.delay-1 {
+  animation-delay: -1.2s;
+}
+.delay-2 {
+  animation-delay: -2.4s;
+}
+.delay-3 {
+  animation-delay: -3.3s;
+}
+
+/* Плавное появление блоков (только если JS загружен и анимации разрешены) */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .reveal {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  html.js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Скрытая полоса прокрутки у каруселей */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
