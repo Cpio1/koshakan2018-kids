@@ -17,6 +17,7 @@
 | kids/reading-girl.webp | https://openclipart.org/detail/284758 |
 | kids/balloon-friends.webp | https://openclipart.org/detail/300524 |
 | kids/circle.webp | https://openclipart.org/detail/285099 |
+| kids/speech-lesson.webp | https://openclipart.org/detail/330404 |
 | groups/balloons.webp | https://openclipart.org/detail/297987 |
 
 Другие авторы Openclipart (CC0): groups/abc-blocks.webp — https://openclipart.org/detail/48673,

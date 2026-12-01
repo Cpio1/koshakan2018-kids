@@ -15,7 +15,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-[1240px] flex-col items-center gap-3 px-4 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] text-center sm:px-6 lg:flex-row lg:justify-between lg:gap-6 lg:px-10 lg:pt-2 lg:pb-5 lg:text-left">
         <div className="flex items-center gap-2.5">
           <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[radial-gradient(circle_at_50%_35%,#fff6cf,#f9d849)] ring-2 ring-white">
-            <Pic src="/images/mascots/ewe.webp" size={28} />
+            <Pic src="/images/decorations/sun-face.webp" size={30} />
           </span>
           <span className="leading-tight">
             <span className="block font-display text-[16px] font-bold">

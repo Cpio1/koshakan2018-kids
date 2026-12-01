@@ -6,15 +6,16 @@ import { Deco, Pic, Wave, img } from "./Decorations";
 import { useLang } from "./LanguageProvider";
 import { Reveal } from "./ui/Reveal";
 import { SectionHeading } from "./ui/SectionHeading";
+import { Shape } from "./ui/Shape";
 
 /** Иллюстрации и цвета пунктов «О нас» (порядок совпадает с translations.about.cards) */
 const CARD_STYLE = [
-  { pic: "/images/contacts/speech.webp", bg: "bg-sky-soft", ring: "ring-sky", shape: "petal-a" },
-  { pic: "/images/decorations/seedling.webp", bg: "bg-mint", ring: "ring-grass", shape: "petal-b" },
-  { pic: "/images/nutrition/apple.webp", bg: "bg-orange-soft", ring: "ring-orange", shape: "petal-a" },
-  { pic: "/images/groups/palette.webp", bg: "bg-sun-soft", ring: "ring-sun", shape: "petal-b" },
-  { pic: "/images/groups/puzzle.webp", bg: "bg-pink-soft", ring: "ring-pink", shape: "petal-a" },
-  { pic: "/images/activities/ballet-shoes.webp", bg: "bg-sky-soft", ring: "ring-sky", shape: "petal-b" },
+  { pic: "/images/contacts/speech.webp", bg: "bg-sky-soft", ring: "border-2 border-sky", shape: "rounded-[34px_34px_34px_8px]" },
+  { pic: "/images/decorations/seedling.webp", bg: "bg-mint", ring: "border-2 border-dashed border-grass-deep/50", shape: "rounded-[50px_14px_50px_14px]" },
+  { pic: "/images/nutrition/apple.webp", bg: "bg-orange-soft", ring: "border-2 border-orange", shape: "rounded-[14px_40px_14px_40px]" },
+  { pic: "/images/groups/palette.webp", bg: "bg-sun-soft", ring: "border-2 border-dashed border-sun-deep/40", shape: "rounded-[40px_40px_14px_40px]" },
+  { pic: "/images/groups/puzzle.webp", bg: "bg-pink-soft", ring: "border-2 border-pink", shape: "rounded-[8px_34px_34px_34px]" },
+  { pic: "/images/activities/ballet-shoes.webp", bg: "bg-sky-soft", ring: "border-2 border-dashed border-sky-deep/40", shape: "rounded-[44px_16px_44px_44px]" },
 ];
 
 export function About() {
@@ -33,9 +34,9 @@ export function About() {
       className="section-screen relative isolate flex flex-col justify-center overflow-hidden bg-cream pt-6 pb-12 lg:pt-6 lg:pb-20 short:pb-12"
     >
       {/* Мягкие цветные пятна фона */}
-      <div aria-hidden="true" className="deco blob-c -top-24 -right-24 size-[340px] bg-sky-soft lg:size-[460px]" />
-      <div aria-hidden="true" className="deco blob-d -bottom-28 -left-28 size-[300px] bg-sun-soft lg:size-[420px]" />
-      <div aria-hidden="true" className="deco blob-c top-[38%] right-[42%] hidden size-[160px] bg-pink-soft/70 lg:block" />
+      <div aria-hidden="true" className="deco mask-cloud -top-20 -right-28 h-[260px] w-[380px] bg-sky-soft lg:h-[360px] lg:w-[560px]" />
+      <div aria-hidden="true" className="deco shape-drop -bottom-24 -left-24 size-[260px] bg-sun-soft lg:size-[360px]" />
+      <div aria-hidden="true" className="deco mask-sun top-[40%] right-[43%] hidden size-[120px] bg-pink-soft/80 lg:block" />
 
       <Deco src={img.cloud} size={64} className="anim-drift top-[4%] left-[44%] opacity-80 max-lg:hidden" />
       <Deco src={img.butterfly} size={30} className="anim-flutter top-[8%] right-[5%] max-lg:hidden" />
@@ -76,7 +77,7 @@ export function About() {
                 key={label}
                 className="flex flex-col items-center gap-0.5 rounded-[18px] bg-white px-1 py-1.5 text-center shadow-[0_6px_16px_-10px_rgba(41,73,54,0.45)] lg:flex-row lg:gap-2 lg:rounded-full lg:py-1.5 lg:pr-4 lg:pl-1.5 lg:text-left"
               >
-                <span className={`grid size-7 shrink-0 place-items-center rounded-full text-ink lg:size-9 ${tone}`}>
+                <span className={`mask-sun grid size-8 shrink-0 place-items-center text-ink lg:size-10 ${tone}`}>
                   <Icon className="size-4" aria-hidden="true" />
                 </span>
                 <span className="leading-tight">
@@ -93,9 +94,9 @@ export function About() {
               return (
                 <li
                   key={i}
-                  className={`${s.shape} ${s.bg} group flex items-start gap-2 p-2 ring-2 ${s.ring} transition-transform duration-300 hover:-translate-y-1 lg:p-2.5 short:p-2`}
+                  className={`${s.shape} ${s.bg} group flex items-start gap-2 p-2 ${s.ring} transition-transform duration-300 hover:-translate-y-1 lg:p-2.5 short:p-2`}
                 >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white shadow-[0_4px_10px_-6px_rgba(41,73,54,0.5)] lg:size-11 short:size-9">
+                  <span className="mask-flower grid size-10 shrink-0 place-items-center bg-white lg:size-12 short:size-10">
                     <Pic src={s.pic} size={26} className="transition-transform duration-300 group-hover:scale-110 lg:!size-8" />
                   </span>
                   <span className="min-w-0">
@@ -119,10 +120,16 @@ function AboutScene() {
   return (
     <div aria-hidden="true" className="relative mx-auto w-full max-w-[min(520px,calc((100svh-var(--header-h)-120px)*1.12))]">
       <div className="relative aspect-[16/10] lg:aspect-[1.12]">
-        <div className="blob-c absolute inset-[4%_2%_0_2%] overflow-hidden bg-gradient-to-br from-sky to-[#c6ebfc] shadow-[0_24px_50px_-26px_rgba(26,108,156,0.6)] lg:inset-[6%_0_2%_0]">
+        <Shape
+          shape="mask-flower"
+          border={8}
+          shadow="0 18px 24px rgba(26,108,156,0.25)"
+          className="!absolute inset-[2%_4%_0_4%] lg:inset-[4%_2%_2%_2%]"
+          innerClassName="bg-gradient-to-br from-sky to-[#c6ebfc]"
+        >
           <div className="dots-bg absolute inset-0" />
-        </div>
-        <div className="blob-d absolute right-[4%] bottom-[2%] h-[46%] w-[70%] bg-grass/90" />
+        </Shape>
+        <div className="mask-hilltop absolute right-[6%] bottom-[4%] h-[40%] w-[80%] rounded-b-[40%] bg-grass/90" />
 
         <Deco src={img.sun} size={0} className="anim-bob top-[2%] right-[8%] !size-[15%]" />
         <Deco src={img.cloud} size={0} className="anim-drift top-[12%] left-[10%] !size-[16%] opacity-95" />

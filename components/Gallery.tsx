@@ -12,6 +12,7 @@ import { MobileGallery } from "./gallery/MobileGallery";
 import { useLang } from "./LanguageProvider";
 import { Reveal } from "./ui/Reveal";
 import { SectionHeading } from "./ui/SectionHeading";
+import { Shape } from "./ui/Shape";
 import { InstagramIcon } from "./ui/BrandIcons";
 import { btn } from "./ui/styles";
 
@@ -29,8 +30,9 @@ export function Gallery() {
       aria-labelledby="gallery-title"
       className="section-screen relative isolate flex flex-col justify-center overflow-hidden bg-gradient-to-b from-mint via-[#eefaf1] to-sky-soft pt-6 pb-14 lg:pt-12 lg:pb-24"
     >
-      <div aria-hidden="true" className="deco blob-c -top-20 -left-24 size-[300px] bg-white/60 lg:size-[380px]" />
-      <div aria-hidden="true" className="deco blob-d -right-24 -bottom-24 size-[300px] bg-sky/25 lg:size-[400px]" />
+      <div aria-hidden="true" className="deco mask-cloud -top-16 -left-24 h-[220px] w-[340px] bg-white/60 lg:h-[300px] lg:w-[460px]" />
+      <div aria-hidden="true" className="deco mask-flower -right-20 -bottom-20 size-[260px] bg-sky/25 lg:size-[340px]" />
+      <div aria-hidden="true" className="deco shape-drop-r top-[30%] right-[4%] size-[70px] bg-pink/25 max-lg:hidden" />
       <FlowerGarland />
       <Deco src={img.camera} size={34} className="anim-sway top-[8%] left-[5%] max-sm:hidden" />
       <Deco src={img.butterfly} size={30} className="anim-flutter top-[11%] right-[7%] max-lg:hidden" />
@@ -68,26 +70,26 @@ export function Gallery() {
 function GalleryEmpty() {
   const { t } = useLang();
   const frames = [
-    { pic: img.kidsHands, ratio: 1.21, bg: "from-sky-soft to-[#b6e2fa]", rot: "-rotate-6", extra: img.tulip },
-    { pic: img.kidsBalloons, ratio: 1, bg: "from-sun-soft to-[#fbe38a]", rot: "rotate-2", extra: img.butterfly },
-    { pic: img.kidsCircle, ratio: 1.04, bg: "from-pink-soft to-[#f8c3d0]", rot: "rotate-6", extra: img.blossom },
+    { pic: img.kidsHands, ratio: 1.21, bg: "from-sky-soft to-[#b6e2fa]", rot: "-rotate-6", extra: img.tulip, shape: "mask-cloud" },
+    { pic: img.kidsBalloons, ratio: 1, bg: "from-sun-soft to-[#fbe38a]", rot: "rotate-2", extra: img.butterfly, shape: "mask-flower" },
+    { pic: img.kidsCircle, ratio: 1.04, bg: "from-pink-soft to-[#f8c3d0]", rot: "rotate-6", extra: img.blossom, shape: "shape-drop" },
   ];
   return (
     <Reveal className="mx-auto flex max-w-[960px] flex-col items-center gap-5 lg:flex-row lg:gap-10">
       <div aria-hidden="true" className="flex shrink-0 items-end justify-center">
         {frames.map((f, i) => (
-          <div
-            key={i}
-            className={`relative -mx-2 rounded-[18px] bg-white p-2 pb-6 shadow-[0_14px_30px_-14px_rgba(41,73,54,0.5)] lg:-mx-3 lg:p-2.5 lg:pb-8 ${f.rot} ${
-              i === 1 ? "z-[1] -translate-y-2" : ""
-            }`}
-          >
-            <div className={`relative grid size-[86px] place-items-center overflow-hidden rounded-[12px] bg-gradient-to-b sm:size-[110px] lg:size-[168px] ${f.bg}`}>
-              <Pic src={f.pic} size={0} className="!h-[82%] !w-[86%]" />
-              <Pic src={f.extra} size={0} className="anim-sway absolute right-[6%] bottom-[6%] !size-[28%]" />
-            </div>
-            {i === 0 && <Deco src={img.cherry} size={26} className="-top-3 -left-2 z-[2]" />}
-            {i === 2 && <Deco src={img.glowingStar} size={24} className="anim-twinkle -top-3 -right-2 z-[2]" />}
+          <div key={i} className={`relative -mx-1.5 ${f.rot} ${i === 1 ? "z-[1] -translate-y-3" : ""}`}>
+            <Shape
+              shape={f.shape}
+              border={6}
+              className="size-[96px] sm:size-[120px] lg:size-[176px]"
+              innerClassName={`grid place-items-center bg-gradient-to-b ${f.bg}`}
+            >
+              <Pic src={f.pic} size={0} className="!h-[74%] !w-[78%]" />
+            </Shape>
+            {i === 0 && <Deco src={img.cherry} size={26} className="-top-2 -left-1 z-[2]" />}
+            {i === 1 && <Deco src={f.extra} size={24} className="anim-flutter top-1 -right-2 z-[2]" />}
+            {i === 2 && <Deco src={img.glowingStar} size={24} className="anim-twinkle -top-2 -right-1 z-[2]" />}
           </div>
         ))}
       </div>

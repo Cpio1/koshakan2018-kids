@@ -5,9 +5,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { GALLERY_PAGE_SIZE, type GalleryPhoto } from "@/data/gallery";
 import { useLang } from "../LanguageProvider";
 import { Dots } from "./Dots";
-import { Thumb } from "./Thumb";
+import { FRAME_SHAPES, Thumb } from "./Thumb";
 
-const SHAPES = ["rounded-[34px_16px_34px_16px]", "rounded-[16px_34px_16px_34px]", "rounded-[28px]"];
 
 /** Десктоп: компактная сетка 3×2 с переключением страниц — размер не растёт при 30–50 фото */
 export function DesktopGallery({ photos, onOpen, altFor }: { photos: GalleryPhoto[]; onOpen: (i: number) => void; altFor: (i: number) => string }) {
@@ -42,7 +41,8 @@ export function DesktopGallery({ photos, onOpen, altFor }: { photos: GalleryPhot
                     label={t.gallery.open(i + 1)}
                     onOpen={() => onOpen(i)}
                     sizes="(min-width: 1280px) 400px, 32vw"
-                    className={`h-full ${SHAPES[i % 3]}`}
+                    shape={FRAME_SHAPES[i % FRAME_SHAPES.length]}
+                    className="h-full"
                   />
                 )}
               </li>

@@ -45,6 +45,14 @@ export function SectionHeading({
       )}
       <h2 id={id} className="font-display text-h2 font-bold text-balance text-ink">
         <span className="relative inline-block">
+          <svg aria-hidden="true" className="pointer-events-none absolute top-0 -left-7 hidden size-5 -rotate-12 sm:block" viewBox="0 0 24 24">
+            <path d="M12,1 L14.6,8.6 L22.6,8.8 L16.2,13.6 L18.6,21.4 L12,16.8 L5.4,21.4 L7.8,13.6 L1.4,8.8 L9.4,8.6 Z" fill={t.line} />
+          </svg>
+          <svg aria-hidden="true" className="pointer-events-none absolute -top-2 -right-6 hidden size-5 sm:block" viewBox="0 0 24 24">
+            <circle cx="6" cy="16" r="4" fill={t.line} opacity="0.9" />
+            <circle cx="16" cy="7" r="3" fill={t.line} opacity="0.6" />
+            <circle cx="19" cy="17" r="2" fill={t.line} opacity="0.45" />
+          </svg>
           {title}
         <svg
           aria-hidden="true"

@@ -21,6 +21,7 @@ export const img = {
   kidsReading: `${K}reading-girl.webp`,
   kidsBalloons: `${K}balloon-friends.webp`,
   kidsCircle: `${K}circle.webp`,
+  kidsSpeech: `${K}speech-lesson.webp`,
   // Небо и поляна
   sun: `${D}sun.webp`,
   sunFace: `${D}sun-face.webp`,

@@ -16,6 +16,10 @@ export function Groups() {
       className="section-screen relative isolate flex flex-col justify-center overflow-hidden bg-gradient-to-b from-sky-soft via-[#eef9ff] to-[#f7fcff] pt-6 pb-14 lg:pt-6 lg:pb-24"
     >
       <div aria-hidden="true" className="deco dots-bg inset-0 opacity-70" />
+      <div aria-hidden="true" className="deco mask-cloud top-[30%] -left-28 h-[200px] w-[320px] bg-white/70 max-lg:hidden" />
+      <div aria-hidden="true" className="deco mask-cloud -right-24 bottom-[14%] h-[180px] w-[300px] bg-white/70 max-lg:hidden" />
+      <div aria-hidden="true" className="deco shape-drop top-[22%] right-[30%] size-[46px] bg-sun/40 max-lg:hidden" />
+      <div aria-hidden="true" className="deco mask-flower bottom-[8%] left-[30%] size-[54px] bg-pink/30 max-lg:hidden" />
       <Deco src={img.cloud} size={84} className="anim-drift top-[4%] left-[4%] opacity-95 max-sm:hidden" />
       <Deco src={img.cloud} size={62} className="anim-drift-slow top-[9%] right-[6%] opacity-95 max-sm:hidden" />
       <Deco src={img.balloons} size={70} ratio={0.85} className="anim-float top-[6%] left-[19%] max-lg:hidden" />

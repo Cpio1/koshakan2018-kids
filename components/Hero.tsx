@@ -1,10 +1,11 @@
 "use client";
 
+import type React from "react";
 import { Baby, Info, Languages, Phone, Users, UtensilsCrossed } from "lucide-react";
 import { kindergarten } from "@/data/kindergarten";
 import { scrollToSection } from "@/lib/scroll";
 import { Deco, FlowerRow, Hills, Sunburst, img } from "./Decorations";
-import { HeroScene } from "./hero/HeroScene";
+import { HeroScene, photoRatio } from "./hero/HeroScene";
 import { useLang } from "./LanguageProvider";
 import { WhatsAppIcon } from "./ui/BrandIcons";
 import { btn } from "./ui/styles";
@@ -55,6 +56,9 @@ function SkyDecor() {
       <span aria-hidden="true" className="deco -top-[260px] -left-[220px] block size-[620px] max-lg:hidden">
         <Sunburst className="anim-spin-slow inset-0 h-full w-full opacity-50" color="#ffffff" rays={22} />
       </span>
+      <div aria-hidden="true" className="deco mask-cloud top-[52%] -left-20 h-[150px] w-[260px] bg-white/45 max-lg:hidden" />
+      <div aria-hidden="true" className="deco mask-sun top-[38%] left-[52%] size-[46px] bg-sun/50 max-xl:hidden" />
+      <div aria-hidden="true" className="deco shape-drop top-[64%] left-[49%] size-[30px] bg-pink/50 max-xl:hidden" />
       <Deco src={img.cloud} size={74} eager className="anim-drift-slow top-[3%] left-[40%] opacity-90 max-lg:hidden" />
       <Deco src={img.cloud} size={58} eager className="anim-drift top-[5%] right-[2%] opacity-90" />
       <Deco src={img.kite} size={50} eager className="anim-sway top-[10%] left-[47%] max-xl:hidden" />
@@ -170,7 +174,10 @@ function DesktopHero() {
           </a>
         </div>
       </div>
-      <div className="mx-auto w-full max-w-[min(580px,calc((100svh-var(--header-h)-170px)*1.2))] min-[1600px]:max-w-[min(660px,calc((100svh-var(--header-h)-170px)*1.2))]">
+      <div
+        className="mx-auto w-full max-w-[min(580px,calc((100svh-var(--header-h)-170px)*var(--hr)))] min-[1600px]:max-w-[min(660px,calc((100svh-var(--header-h)-170px)*var(--hr)))]"
+        style={{ "--hr": photoRatio ?? 1.2 } as React.CSSProperties}
+      >
         <HeroScene variant="desktop" alt={t.hero.illustrationAlt} photoAlt={t.hero.photoAlt} hoursLabel={t.hero.hours} />
       </div>
     </div>
@@ -188,7 +195,10 @@ function MobileHero() {
         <Title mobile />
       </div>
 
-      <div className="mx-auto mt-4 w-full max-w-[min(100%,calc((100svh-var(--header-h))*0.5))] [@media(max-height:620px)]:mt-3 [@media(max-height:620px)]:max-w-[min(100%,calc((100svh-var(--header-h))*0.4))]">
+      <div
+        className="mx-auto mt-4 w-full max-w-[min(100%,calc((100svh-var(--header-h))*0.31*var(--hr)))] [@media(max-height:620px)]:mt-3 [@media(max-height:620px)]:max-w-[min(100%,calc((100svh-var(--header-h))*0.25*var(--hr)))]"
+        style={{ "--hr": photoRatio ?? 1.6 } as React.CSSProperties}
+      >
         <HeroScene variant="mobile" alt={t.hero.illustrationAlt} photoAlt={t.hero.photoAlt} hoursLabel={t.hero.hours} />
       </div>
 

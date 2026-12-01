@@ -132,9 +132,11 @@ async function mainPhoto() {
     if (sharp) {
       try {
         await fs.mkdir(outDir, { recursive: true });
-        const r = await optimize(path.join(dir, file), publicDir, outDir, "main-page", [720, 1200, 1800]);
-        r.files.forEach((f) => used.add(f));
-        result = { src: r.src, srcSet: r.srcSet, width: r.width, height: r.height };
+        // Главное фото отдаётся в исходном виде (без пережатия), чтобы сохранить качество;
+        // размеры нужны для правильных пропорций рамки.
+        const meta = await sharp(path.join(dir, file)).metadata();
+        const rotated = (meta.orientation ?? 1) >= 5;
+        result = { ...result, width: rotated ? meta.height : meta.width, height: rotated ? meta.width : meta.height };
       } catch (err) {
         console.warn(`[assets] Не удалось обработать ${file}: ${err.message}`);
       }

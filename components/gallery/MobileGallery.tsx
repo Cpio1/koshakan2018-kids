@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { GALLERY_PAGE_SIZE, type GalleryPhoto } from "@/data/gallery";
 import { useLang } from "../LanguageProvider";
 import { Dots } from "./Dots";
-import { Thumb } from "./Thumb";
+import { FRAME_SHAPES, Thumb } from "./Thumb";
 
 /** Мобильная версия: страницы 2×2, листаются свайпом (scroll-snap), с индикаторами */
 export function MobileGallery({ photos, onOpen, altFor }: { photos: GalleryPhoto[]; onOpen: (i: number) => void; altFor: (i: number) => string }) {
@@ -60,7 +60,8 @@ export function MobileGallery({ photos, onOpen, altFor }: { photos: GalleryPhoto
                     label={t.gallery.open(i + 1)}
                     onOpen={() => onOpen(i)}
                     sizes="50vw"
-                    className={`h-full ${i % 2 ? "rounded-[12px_22px_12px_22px]" : "rounded-[22px_12px_22px_12px]"}`}
+                    shape={FRAME_SHAPES[i % FRAME_SHAPES.length]}
+                    className="h-full"
                   />
                 </li>
               );

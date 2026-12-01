@@ -4,9 +4,13 @@ import mainPhoto from "@/data/main-photo.json";
 import { kindergarten } from "@/data/kindergarten";
 import { asset, assetSrcSet } from "@/lib/asset";
 import { Deco, RainbowArc, Sunburst, img } from "../Decorations";
+import { Shape } from "../ui/Shape";
 
 type MainPhoto = { src: string | null; srcSet: string | null; width: number | null; height: number | null };
 const photo = mainPhoto as MainPhoto;
+
+/** Пропорции главной картинки: у реального фото — его собственные, у иллюстрации — 6:5 / 16:10 */
+export const photoRatio = photo.src && photo.width && photo.height ? photo.width / photo.height : null;
 
 /**
  * Главная композиция первого экрана: дети на солнечной цветочной поляне.
@@ -26,7 +30,9 @@ export function HeroScene({
   hoursLabel: string;
 }) {
   const desktop = variant === "desktop";
-  const frame = desktop ? "blob-frame aspect-[6/5] w-full" : "aspect-[16/10] w-full rounded-[36px_56px_36px_56px]";
+  // Десктоп — «облако», мобильные — волнистая рамка
+  // Фото показывается целиком в мягкой органичной рамке (по его пропорциям); иллюстрация — в «облаке» / волнистой рамке
+  const shape = photo.src ? (photoRatio && Math.abs(photoRatio - 1) < 0.05 ? "shape-oval" : "shape-pebble") : desktop ? "mask-cloud" : "mask-wavy";
   const k = desktop ? 1 : 0.6; // масштаб декоративных элементов вне рамки
 
   return (
@@ -35,28 +41,30 @@ export function HeroScene({
       <div aria-hidden="true" className="deco -inset-8 rounded-full bg-[radial-gradient(closest-side,rgba(249,216,73,0.6),transparent)]" />
       {desktop && <RainbowArc className="-top-[12%] left-[8%] z-0 w-[84%]" opacity={0.55} />}
 
-      <figure
-        className={`relative z-[1] overflow-hidden border-white bg-gradient-to-b from-[#6fc3f1] via-[#b4e3fa] to-[#e6f7ff] shadow-[0_28px_60px_-26px_rgba(26,108,156,0.6)] ${frame} ${
-          desktop ? "border-[10px]" : "border-[6px]"
-        }`}
+      <Shape
+        shape={shape}
+        border={desktop ? 10 : 6}
+        shadow="0 22px 30px rgba(26,108,156,0.28)"
+        className={`z-[1] w-full ${photoRatio ? "" : desktop ? "aspect-[6/5]" : "aspect-[16/10]"}`}
+        style={photoRatio ? { aspectRatio: String(photoRatio) } : undefined}
+        innerClassName={photo.src ? "bg-white" : "bg-gradient-to-b from-[#6fc3f1] via-[#b4e3fa] to-[#e6f7ff]"}
       >
         {photo.src ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={asset(photo.src)}
             srcSet={assetSrcSet(photo.srcSet)}
-            sizes={desktop ? "(min-width: 1024px) 560px, 100vw" : "100vw"}
             width={photo.width ?? undefined}
             height={photo.height ?? undefined}
             alt={photoAlt}
             fetchPriority="high"
             loading="eager"
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-contain"
           />
         ) : (
           <Meadow alt={alt} mobile={!desktop} />
         )}
-      </figure>
+      </Shape>
 
       {/* Небольшие элементы вокруг рамки (видны и с фотографией) */}
       <Deco src={img.cloud} size={64 * k} eager className={`anim-drift z-[2] ${desktop ? "-top-[3%] -left-[6%]" : "-top-[9%] -left-[2%]"}`} />
@@ -93,7 +101,7 @@ function Meadow({ alt, mobile }: { alt: string; mobile: boolean }) {
       <span aria-hidden="true" className="deco -top-[45%] -right-[35%] block aspect-square w-[95%]">
         <Sunburst className="anim-spin-slow inset-0 h-full w-full opacity-60" color="#ffffff" rays={20} />
       </span>
-      <Pct src={img.sun} w={mobile ? 15 : 19} style={{ right: "6%", top: "5%" }} className="anim-bob delay-1" />
+      <Pct src={img.sun} w={mobile ? 15 : 17} style={{ right: mobile ? "6%" : "14%", top: mobile ? "5%" : "17%" }} className="anim-bob delay-1" />
       <span aria-hidden="true" className="deco top-[13%] -left-[6%] block w-[62%]">
         <RainbowArc className="!relative block h-auto w-full" opacity={0.85} />
       </span>
@@ -107,18 +115,18 @@ function Meadow({ alt, mobile }: { alt: string; mobile: boolean }) {
         <path d="M0,220 C160,190 300,196 440,214 C520,224 570,220 600,214 L600,300 L0,300 Z" fill="#86c95a" />
       </svg>
 
-      <Pct src={img.tree} w={mobile ? 15 : 19} style={{ left: "2%", bottom: "34%" }} />
-      <Pct src={img.balloons} w={mobile ? 11 : 14} ratio={0.85} style={{ right: "5%", bottom: "36%" }} className="anim-float delay-2" />
+      <Pct src={img.tree} w={mobile ? 15 : 16} style={{ left: mobile ? "2%" : "7%", bottom: "34%" }} />
+      <Pct src={img.balloons} w={mobile ? 11 : 13} ratio={0.85} style={{ right: mobile ? "5%" : "9%", bottom: "38%" }} className="anim-float delay-2" />
 
       {/* Дети */}
-      <Pct src={img.kidsFriends} w={mobile ? 62 : 72} ratio={1.88} style={{ left: mobile ? "19%" : "14%", bottom: "6%" }} />
+      <Pct src={img.kidsFriends} w={mobile ? 62 : 66} ratio={1.88} style={{ left: mobile ? "19%" : "17%", bottom: mobile ? "6%" : "11%" }} />
 
       {/* Цветочки на переднем плане */}
-      <Pct src={img.tulip} w={8} style={{ left: "4%", bottom: "4%" }} className="anim-sway" />
+      <Pct src={img.tulip} w={8} style={{ left: mobile ? "4%" : "14%", bottom: mobile ? "4%" : "12%" }} className="anim-sway" />
       <Pct src={img.whiteFlower} w={6.5} style={{ left: "11%", bottom: "13%" }} className="anim-sway delay-2" />
-      <Pct src={img.hibiscus} w={7} style={{ left: "84%", bottom: "4%" }} className="anim-sway delay-1" />
-      <Pct src={img.sunflower} w={9} style={{ left: "90%", bottom: "14%" }} className="anim-sway delay-3" />
-      <Pct src={img.blossom} w={6} style={{ left: "50%", bottom: "2%" }} className="anim-sway delay-2" />
+      <Pct src={img.hibiscus} w={7} style={{ left: mobile ? "84%" : "76%", bottom: mobile ? "4%" : "8%" }} className="anim-sway delay-1" />
+      <Pct src={img.sunflower} w={9} style={{ left: mobile ? "90%" : "84%", bottom: mobile ? "14%" : "20%" }} className="anim-sway delay-3" />
+      <Pct src={img.blossom} w={6} style={{ left: "50%", bottom: mobile ? "2%" : "4%" }} className="anim-sway delay-2" />
       <Pct src={img.butterfly} w={7} style={{ left: "30%", top: "34%" }} className="anim-flutter" />
     </div>
   );

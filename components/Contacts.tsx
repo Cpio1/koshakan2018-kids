@@ -8,6 +8,7 @@ import { useLang } from "./LanguageProvider";
 import { InstagramIcon, WhatsAppIcon } from "./ui/BrandIcons";
 import { Reveal } from "./ui/Reveal";
 import { SectionHeading } from "./ui/SectionHeading";
+import { Shape } from "./ui/Shape";
 import { btn } from "./ui/styles";
 
 /** Контакты: информация + карта (поиск по адресу) и завершающая композиция с холмами */
@@ -59,6 +60,8 @@ export function Contacts() {
       aria-labelledby="contacts-title"
       className="section-screen relative isolate flex flex-col overflow-hidden bg-gradient-to-b from-[#cdeefd] via-[#e6f7fe] to-[#fff6dc]"
     >
+      <div aria-hidden="true" className="deco mask-cloud top-[18%] -left-24 h-[160px] w-[260px] bg-white/55 max-lg:hidden" />
+      <div aria-hidden="true" className="deco mask-sun -top-12 right-[12%] size-[150px] bg-sun/30 max-lg:hidden" />
       <Deco src={img.cloud} size={78} className="anim-drift top-[3%] left-[4%] opacity-90 max-lg:hidden" />
       <Deco src={img.cloud} size={58} className="anim-drift-slow top-[6%] right-[5%] opacity-90 max-sm:hidden" />
       <Deco src={img.butterfly} size={28} className="anim-flutter top-[12%] right-[20%] max-lg:hidden" />
@@ -81,7 +84,7 @@ export function Contacts() {
               {rows.map(({ icon: Icon, label, value, tone }, i) => (
                 <div key={label} className={`flex items-start gap-3 ${i < 2 || i === 4 ? "sm:col-span-2" : ""}`}>
                   <dt className="contents">
-                    <span className={`grid size-9 shrink-0 place-items-center rounded-xl lg:size-10 ${tone}`}>
+                    <span className={`grid size-10 shrink-0 place-items-center lg:size-11 ${i % 2 ? "mask-sun" : "mask-flower"} ${tone}`}>
                       {Icon ? <Icon className="size-[18px]" aria-hidden="true" /> : <InstagramIcon className="size-[18px]" />}
                     </span>
                     <span className="sr-only">{label}</span>
@@ -111,7 +114,7 @@ export function Contacts() {
           </Reveal>
 
           <Reveal delay={120} className="relative">
-            <div className="relative h-[200px] overflow-hidden rounded-[30px_48px_30px_48px] bg-mint ring-[6px] ring-white shadow-[0_20px_40px_-20px_rgba(26,108,156,0.5)] sm:h-[260px] lg:h-full lg:min-h-[280px] lg:rounded-[40px_64px_40px_64px]">
+            <Shape shape="shape-soft" border={7} shadow="0 18px 24px rgba(26,108,156,0.25)" className="h-[210px] sm:h-[260px] lg:h-full lg:min-h-[280px]" innerClassName="bg-mint">
               <iframe
                 title={t.contacts.mapTitle}
                 src={mapLinks.embed}
@@ -119,7 +122,7 @@ export function Contacts() {
                 referrerPolicy="no-referrer-when-downgrade"
                 className="absolute inset-0 h-full w-full border-0"
               />
-            </div>
+            </Shape>
             <Deco src={img.tulip} size={40} className="anim-sway -bottom-3 -left-3 z-[2] max-sm:hidden" />
             <Deco src={img.sunflower} size={36} className="anim-sway -top-3 -right-2 z-[2]" />
           </Reveal>

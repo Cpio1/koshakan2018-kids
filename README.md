@@ -45,7 +45,7 @@ npm run typecheck  # проверка TypeScript
 
 Положите реальную фотографию детского сада в `public/images/main/` с именем
 `main-page.jpg` (или `.jpeg`, `.png`, `.webp`) и пересоберите сайт — она заменит иллюстрацию
-на первом экране, а облака, цветы и бабочки останутся вокруг рамки.
+на первом экране, а облака, цветы и бабочки останутся вокруг рамки. Фото показывается целиком, в исходном качестве и с исходными пропорциями.
 
 ### Документы
 
@@ -99,7 +99,7 @@ components/     Header, MobileMenu, Hero, About, Groups, Nutrition, Activities,
   ui/           кнопки, заголовки разделов, плавное появление, иконки соцсетей
 data/           kindergarten.ts, translations.ts, gallery.ts, documents.ts
 lib/            basePath для файлов, плавная прокрутка, блокировка прокрутки
-public/images/  main/ kids/ decorations/ groups/ nutrition/ activities/ documents/ contacts/ gallery/ mascots/ (барашек логотипа)
+public/images/  main/ kids/ decorations/ groups/ nutrition/ activities/ documents/ contacts/ gallery/
 scripts/        prepare-assets.mjs (галерея и главное фото), postbuild.mjs (.nojekyll)
 ```
 
@@ -117,7 +117,7 @@ scripts/        prepare-assets.mjs (галерея и главное фото), 
   (`public/images/LICENSE-fluentui-emoji.txt`), подключены как файлы изображений.
 - Все изображения хранятся локально в формате WebP. Изображения, созданные ИИ, не используются.
   SVG применяется только для фона: холмы, волны, радуга-дуга, солнечные лучи.
-- Маленький барашек остаётся только в логотипе — как связь с названием «Қошақан».
+- В логотипе и значке сайта — улыбающееся солнышко (Microsoft Fluent).
 - Шрифты (локально, через Fontsource, лицензия SIL OFL): **Balsamiq Sans** — заголовки,
   **Nunito** — основной текст, **Pangolin** — рукописные акценты. Все поддерживают
   казахские буквы Ә Ғ Қ Ң Ө Ұ Ү І Һ.

@@ -9,7 +9,13 @@ import { Reveal } from "./ui/Reveal";
 import { SectionHeading } from "./ui/SectionHeading";
 
 const N = "/images/nutrition/";
-const PLATE_SHAPES = ["rounded-[34px_34px_28px_28px]", "rounded-[28px_34px_34px_28px]", "rounded-[34px_28px_28px_34px]", "rounded-[28px_28px_34px_34px]"];
+/** Разные формы карточек: купол, чаша, капля, лепесток */
+const PLATE_SHAPES = [
+  "rounded-[50%_50%_26px_26px/34%_34%_26px_26px]",
+  "rounded-[26px_26px_50%_50%/26px_26px_30%_30%]",
+  "rounded-[50%_50%_50%_14px/40%_40%_40%_14px]",
+  "rounded-[14px_50%_50%_50%/14px_40%_40%_40%]",
+];
 
 /** Питание: солнечный фруктовый пикник. Иллюстрации фруктов декоративные — это не меню детского сада. */
 export function Nutrition() {
@@ -23,6 +29,9 @@ export function Nutrition() {
       <span aria-hidden="true" className="deco -top-[300px] left-1/2 block size-[640px] -translate-x-1/2 max-lg:hidden">
         <Sunburst className="anim-spin-slow inset-0 h-full w-full opacity-60" color="#ffffff" rays={24} />
       </span>
+      <div aria-hidden="true" className="deco mask-sun -top-10 -left-10 size-[160px] bg-sun/35 lg:size-[230px]" />
+      <div aria-hidden="true" className="deco shape-pebble-2 -right-20 bottom-[10%] size-[220px] bg-orange/20 max-lg:hidden" />
+      <div aria-hidden="true" className="deco gingham shape-drop bottom-[12%] left-[6%] size-[90px] opacity-60 max-lg:hidden" />
       <Deco src={`${N}strawberry.webp`} size={30} className="anim-sway top-[9%] right-[4%] max-lg:hidden" />
       <Deco src={`${N}cherries.webp`} size={32} className="anim-sway delay-2 bottom-[54px] left-[3%] max-lg:hidden" />
       <Deco src={`${N}watermelon.webp`} size={34} className="anim-bob delay-1 right-[4%] bottom-[58px] max-lg:hidden" />
@@ -59,10 +68,10 @@ export function Nutrition() {
                 <article
                   className={`group relative flex h-full flex-col items-center bg-white px-2 pt-2.5 pb-3 text-center ring-[3px] lg:px-4 lg:pt-4 lg:pb-5 ${PLATE_SHAPES[i]} ${a.ring} ${a.shadow} transition-transform duration-300 hover:-translate-y-1 hover:rotate-[0.8deg]`}
                 >
-                  <span
-                    className={`absolute -top-2.5 left-3 grid size-7 place-items-center rounded-full font-display text-[14px] font-bold ring-[3px] ring-white lg:-top-3 lg:size-9 lg:text-[17px] ${a.badge}`}
-                  >
-                    {i + 1}
+                  <span className="absolute -top-3 left-2 grid size-9 place-items-center lg:-top-4 lg:size-11">
+                    <span aria-hidden="true" className="mask-flower absolute inset-0 bg-white" />
+                    <span className={`mask-flower absolute inset-[3px] ${a.badge}`} />
+                    <span className="relative font-display text-[14px] font-bold text-ink lg:text-[17px]">{i + 1}</span>
                   </span>
                   {/* Тарелка на клетчатой салфетке */}
                   <div aria-hidden="true" className="gingham grid size-[74px] place-items-center rounded-full lg:size-[clamp(98px,15svh,126px)]">
@@ -92,7 +101,7 @@ export function Nutrition() {
 function Picnic() {
   return (
     <div aria-hidden="true" className="relative mx-auto h-[110px] w-[260px] lg:h-[clamp(150px,24svh,200px)] lg:w-[400px]">
-      <div className="gingham absolute inset-x-0 bottom-0 h-[40%] rounded-[50%] shadow-[0_10px_24px_-14px_rgba(185,85,27,0.6)]" />
+      <div className="gingham mask-wavy absolute inset-x-0 bottom-0 h-[40%] rounded-[50%]" />
       <span className="deco bottom-[12%] left-[2%] block aspect-[1.44] h-[78%]">
         <Pic src={img.kidsCheer} size={0} className="anim-bob !h-full !w-full" />
       </span>

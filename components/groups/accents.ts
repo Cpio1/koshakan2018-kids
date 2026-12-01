@@ -3,7 +3,7 @@ import type { GroupAccent } from "@/data/kindergarten";
 /** Цветовые палитры: жёлтая, голубая, зелёная, персиковая */
 export const ACCENTS: Record<
   GroupAccent,
-  { card: string; window: string; badge: string; text: string; ring: string; hill: string; shadow: string; ray: string; shape: string }
+  { card: string; window: string; badge: string; text: string; ring: string; hill: string; shadow: string; ray: string; shape: string; window_shape: string; mshape: string }
 > = {
   sun: {
     card: "bg-[#fffbea]",
@@ -14,7 +14,9 @@ export const ACCENTS: Record<
     hill: "#f2c829",
     shadow: "shadow-[0_8px_0_#ecc832,0_18px_34px_-16px_rgba(138,100,0,0.55)]",
     ray: "#fffbe6",
-    shape: "rounded-[44px_44px_26px_34px]",
+    shape: "rounded-[150px_150px_30px_30px]",
+    window_shape: "rounded-[140px_140px_22px_22px]",
+    mshape: "rounded-[70px_70px_20px_20px]",
   },
   sky: {
     card: "bg-[#f3fbff]",
@@ -25,7 +27,9 @@ export const ACCENTS: Record<
     hill: "#5fb8e8",
     shadow: "shadow-[0_8px_0_#6cbfec,0_18px_34px_-16px_rgba(26,108,156,0.5)]",
     ray: "#f2fbff",
-    shape: "rounded-[26px_44px_34px_26px]",
+    shape: "rounded-[30px_30px_70px_70px]",
+    window_shape: "mask-cloud",
+    mshape: "rounded-[20px_20px_44px_44px]",
   },
   grass: {
     card: "bg-[#f6fdee]",
@@ -36,7 +40,9 @@ export const ACCENTS: Record<
     hill: "#86c95a",
     shadow: "shadow-[0_8px_0_#92cf5f,0_18px_34px_-16px_rgba(61,127,34,0.5)]",
     ray: "#f6fdee",
-    shape: "rounded-[44px_30px_44px_26px]",
+    shape: "rounded-[70px_18px_70px_18px]",
+    window_shape: "mask-wavy",
+    mshape: "rounded-[40px_12px_40px_12px]",
   },
   orange: {
     card: "bg-[#fff7f0]",
@@ -47,6 +53,8 @@ export const ACCENTS: Record<
     hill: "#f5955a",
     shadow: "shadow-[0_8px_0_#f59d5f,0_18px_34px_-16px_rgba(185,85,27,0.5)]",
     ray: "#fff6ee",
-    shape: "rounded-[30px_44px_26px_44px]",
+    shape: "rounded-[18px_70px_18px_70px]",
+    window_shape: "shape-pebble-2",
+    mshape: "rounded-[12px_40px_12px_40px]",
   },
 };

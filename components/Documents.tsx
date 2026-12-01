@@ -27,8 +27,9 @@ export function Documents() {
       aria-labelledby="documents-title"
       className="section-screen relative isolate flex flex-col justify-center overflow-hidden bg-cream pt-6 pb-14 lg:pt-6 lg:pb-24"
     >
-      <div aria-hidden="true" className="deco blob-d -top-24 -right-20 size-[320px] bg-sky-soft lg:size-[420px]" />
-      <div aria-hidden="true" className="deco blob-c -bottom-24 -left-24 size-[280px] bg-mint lg:size-[360px]" />
+      <div aria-hidden="true" className="deco mask-cloud -top-16 -right-24 h-[240px] w-[360px] bg-sky-soft lg:h-[320px] lg:w-[500px]" />
+      <div aria-hidden="true" className="deco shape-drop -bottom-20 -left-20 size-[240px] bg-mint lg:size-[320px]" />
+      <div aria-hidden="true" className="deco mask-sun top-[30%] left-[4%] size-[64px] bg-sun/30 max-lg:hidden" />
       <Deco src={img.cloud} size={60} className="anim-drift top-[7%] left-[6%] opacity-90 max-lg:hidden" />
       <Deco src={img.blossom} size={26} className="anim-sway right-[6%] bottom-[48px]" />
       <Deco src={img.shamrock} size={24} className="anim-sway delay-2 bottom-[40px] left-[8%] max-lg:hidden" />
@@ -64,7 +65,7 @@ function DocumentList() {
             rel="noopener noreferrer"
             className={`paper group flex h-full items-center gap-3 border-[3px] p-3 transition-transform duration-300 hover:-translate-y-1 lg:p-4 ${i % 2 ? "rounded-[16px_30px_16px_30px] border-grass" : "rounded-[30px_16px_30px_16px] border-sky"}`}
           >
-            <span className="blob-c grid size-14 shrink-0 place-items-center bg-sun-soft lg:size-16">
+            <span className="mask-flower grid size-14 shrink-0 place-items-center bg-sun-soft lg:size-16">
               <Pic src={i % 2 ? "/images/documents/folder-open.webp" : "/images/documents/folder.webp"} size={40} className="transition-transform group-hover:scale-110 lg:!size-12" />
             </span>
             <span className="min-w-0 flex-1">
@@ -88,10 +89,13 @@ function DocumentList() {
 function DocumentsEmpty() {
   const { t } = useLang();
   return (
-    <Reveal className="paper relative mx-auto flex max-w-[860px] flex-col items-center gap-4 overflow-hidden rounded-[36px_36px_36px_12px] p-5 text-center border-[3px] border-sky sm:flex-row sm:text-left lg:gap-8 lg:rounded-[48px_48px_48px_16px] lg:p-8">
+    <Reveal className="paper relative mx-auto mt-5 flex max-w-[860px] flex-col items-center gap-4 rounded-[12px_40px_40px_40px] p-5 text-center border-[3px] border-sky sm:flex-row sm:text-left lg:gap-8 lg:rounded-[48px_48px_48px_16px] lg:p-8">
+      {/* «Корешок» папки — карточка выглядит как папка с документами */}
+      <span aria-hidden="true" className="absolute -top-[21px] -left-[3px] h-[24px] w-[42%] max-w-[240px] rounded-t-[18px] border-[3px] border-b-0 border-sky bg-white" />
+      <span aria-hidden="true" className="absolute top-0 left-0 h-[3px] w-[calc(42%-6px)] max-w-[234px] bg-white" />
       {/* Папки, книги и цветочки */}
       <div aria-hidden="true" className="relative h-[120px] w-[180px] shrink-0 lg:h-[170px] lg:w-[240px]">
-        <div className="blob-c absolute inset-[8%_6%_4%_6%] bg-gradient-to-br from-sky-soft to-[#bfe6fb]" />
+        <div className="mask-cloud absolute inset-[4%_2%_0_2%] bg-gradient-to-br from-sky-soft to-[#bfe6fb]" />
         <Deco src="/images/documents/folder-open.webp" size={0} className="anim-bob bottom-[10%] left-[16%] !size-[54%]" />
         <Deco src="/images/groups/books.webp" size={0} className="anim-bob delay-2 right-[4%] bottom-[4%] !size-[36%]" />
         <Deco src="/images/documents/page.webp" size={0} className="anim-sway delay-1 top-[0%] right-[18%] !size-[26%]" />

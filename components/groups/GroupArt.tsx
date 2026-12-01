@@ -10,7 +10,7 @@ export function GroupArt({ group, size }: { group: Group; size: "lg" | "sm" }) {
     <div
       aria-hidden="true"
       className={`relative overflow-hidden bg-gradient-to-b ${a.window} ${
-        big ? "arch h-[clamp(118px,18svh,168px)]" : "h-[84px] rounded-t-[60px] rounded-b-[18px]"
+        big ? `h-[clamp(118px,18svh,168px)] ${a.window_shape}` : `h-[84px] ${a.window_shape === "mask-cloud" || a.window_shape === "mask-wavy" ? a.window_shape : "rounded-t-[60px] rounded-b-[18px]"}`
       }`}
     >
       <span className="deco -bottom-[60%] left-1/2 block aspect-square w-[150%] -translate-x-1/2">
