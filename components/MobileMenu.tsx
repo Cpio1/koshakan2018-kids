@@ -24,7 +24,7 @@ import { WhatsAppIcon } from "./ui/BrandIcons";
 import { btn } from "./ui/styles";
 
 const ICONS: Record<SectionId, { icon: LucideIcon; tone: string }> = {
-  about: { icon: Heart, tone: "bg-pink/20 text-[#c2335a]" },
+  about: { icon: Heart, tone: "bg-pink-soft text-pink-deep" },
   groups: { icon: Users, tone: "bg-sky-soft text-sky-deep" },
   nutrition: { icon: Apple, tone: "bg-sun-soft text-sun-deep" },
   activities: { icon: Music, tone: "bg-orange-soft text-orange-deep" },
@@ -97,7 +97,7 @@ export function MobileMenu({ open, onClose, active }: { open: boolean; onClose: 
         role="dialog"
         aria-modal="true"
         aria-label={t.header.menu}
-        className={`absolute top-0 right-0 flex h-full max-h-dvh w-[min(88vw,380px)] flex-col overflow-hidden rounded-l-[28px] bg-gradient-to-b from-sky-soft via-white to-mint shadow-2xl transition-transform duration-300 ease-out ${
+        className={`absolute top-0 right-0 flex h-full max-h-dvh w-[min(88vw,380px)] flex-col overflow-hidden rounded-l-[32px] bg-gradient-to-b from-sky-soft via-[#fffdf6] to-sun-soft shadow-2xl transition-transform duration-300 ease-out ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -108,7 +108,7 @@ export function MobileMenu({ open, onClose, active }: { open: boolean; onClose: 
             type="button"
             onClick={onClose}
             aria-label={t.header.closeMenu}
-            className="grid size-10 place-items-center rounded-full bg-white text-ink shadow-[0_4px_0_#d6ebc6] ring-1 ring-mint"
+            className="grid size-10 place-items-center rounded-full bg-white text-ink shadow-[0_4px_0_#bfe3f7] ring-1 ring-sky-soft"
           >
             <X className="size-5" aria-hidden="true" />
           </button>
@@ -133,7 +133,7 @@ export function MobileMenu({ open, onClose, active }: { open: boolean; onClose: 
                     }}
                     aria-current={isActive ? "true" : undefined}
                     className={`flex items-center gap-3 rounded-2xl px-3 py-1.5 text-[15.5px] font-bold transition-colors ${
-                      isActive ? "bg-white text-ink shadow-sm ring-1 ring-mint" : "text-ink-soft active:bg-white/70"
+                      isActive ? "bg-white text-ink shadow-sm ring-2 ring-sun" : "text-ink-soft active:bg-white/70"
                     }`}
                   >
                     <span className={`grid size-8 place-items-center rounded-xl ${tone}`}>
@@ -146,7 +146,7 @@ export function MobileMenu({ open, onClose, active }: { open: boolean; onClose: 
             })}
           </ul>
 
-          <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-white/80 px-3 py-2.5 ring-1 ring-mint">
+          <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-white/80 px-3 py-2.5 ring-1 ring-sky/30">
             <span className="text-sm font-bold text-ink-soft">{t.header.language}</span>
             <LanguageSwitcher />
           </div>
@@ -171,16 +171,19 @@ export function MobileMenu({ open, onClose, active }: { open: boolean; onClose: 
           </p>
         </nav>
 
-        {/* Небольшая сценка с барашком внизу меню */}
-        <div aria-hidden="true" className="relative h-[78px] shrink-0">
-          <svg className="deco inset-x-0 bottom-0 h-[56px] w-full" viewBox="0 0 400 60" preserveAspectRatio="none">
-            <path d="M0,30 C80,6 160,8 240,26 C310,42 360,34 400,22 L400,60 L0,60 Z" fill="#85c95d" />
+        {/* Цветочная полянка внизу меню */}
+        <div aria-hidden="true" className="relative h-[74px] shrink-0">
+          <svg className="deco inset-x-0 bottom-0 h-[50px] w-full" viewBox="0 0 400 60" preserveAspectRatio="none">
+            <path d="M0,26 C80,4 160,8 240,24 C310,38 360,30 400,18 L400,60 L0,60 Z" fill="#c4eb9c" />
+            <path d="M0,42 C100,28 220,30 400,40 L400,60 L0,60 Z" fill="#a6dd72" />
           </svg>
-          <Deco src={img.ewe} size={62} className="anim-bob bottom-[20px] left-[42%]" />
-          <Deco src={img.tulip} size={30} className="anim-sway bottom-[14px] left-[14%]" />
-          <Deco src={img.blossom} size={26} className="anim-sway delay-2 bottom-[10px] left-[28%]" />
-          <Deco src={img.sunflower} size={34} className="anim-sway delay-1 right-[12%] bottom-[16px]" />
-          <Deco src={img.butterfly} size={26} className="anim-flutter top-[2px] right-[28%]" />
+          <Deco src={img.tulip} size={30} className="anim-sway bottom-[16px] left-[8%]" />
+          <Deco src={img.whiteFlower} size={24} className="anim-sway delay-2 bottom-[10px] left-[22%]" />
+          <Deco src={img.sunflower} size={36} className="anim-sway delay-1 bottom-[18px] left-[40%]" />
+          <Deco src={img.hibiscus} size={26} className="anim-sway delay-3 bottom-[12px] left-[60%]" />
+          <Deco src={img.blossom} size={24} className="anim-sway bottom-[14px] right-[8%]" />
+          <Deco src={img.butterfly} size={26} className="anim-flutter top-[0px] right-[26%]" />
+          <Deco src={img.ladybug} size={18} className="anim-hop bottom-[8px] left-[32%]" />
         </div>
       </div>
     </div>

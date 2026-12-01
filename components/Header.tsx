@@ -28,7 +28,7 @@ export function Header() {
     <>
       <header className="fixed inset-x-0 top-0 z-40 h-[var(--header-h)] px-2 pt-2 sm:px-3 lg:px-5 lg:pt-3">
         <div
-          className={`mx-auto flex h-full max-w-[1320px] items-center rounded-[22px] bg-white/92 px-3 ring-1 ring-white backdrop-blur-md transition-shadow duration-300 lg:rounded-full lg:px-4 ${
+          className={`mx-auto flex h-full max-w-[1320px] items-center rounded-[22px] bg-[#fffdf6]/95 px-3 ring-1 ring-[#f6ecd0] backdrop-blur-md transition-shadow duration-300 lg:rounded-full lg:px-4 ${
             scrolled
               ? "shadow-[0_10px_30px_-12px_rgba(41,73,54,0.35)]"
               : "shadow-[0_6px_20px_-12px_rgba(41,73,54,0.25)]"
@@ -62,7 +62,9 @@ function DesktopHeader({ active }: { active: string | null }) {
                     scrollToSection(id);
                   }}
                   className={`block rounded-full px-2.5 py-2 text-[14px] font-bold whitespace-nowrap transition-colors duration-200 xl:px-3.5 xl:text-[15px] ${
-                    isActive ? "bg-mint text-grass-deep" : "text-ink-soft hover:bg-cream hover:text-ink"
+                    isActive
+                      ? "bg-sun-soft text-ink ring-1 ring-sun"
+                      : "text-ink-soft hover:bg-sky-soft hover:text-ink"
                   }`}
                 >
                   {t.nav[id]}
@@ -104,7 +106,7 @@ function MobileHeader({ onOpen, menuOpen }: { onOpen: () => void; menuOpen: bool
           aria-label={t.header.openMenu}
           aria-expanded={menuOpen}
           aria-controls="mobile-menu"
-          className="grid size-10 place-items-center rounded-full bg-sun text-ink shadow-[0_4px_0_#e0b43a] transition-transform active:translate-y-0.5"
+          className="grid size-10 place-items-center rounded-full bg-sun text-ink shadow-[0_4px_0_#d9b31e] transition-transform active:translate-y-0.5"
         >
           <Menu className="size-5" aria-hidden="true" />
         </button>

@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/nunito";
-import "@fontsource-variable/comfortaa";
-import "@fontsource/caveat/700.css";
+import "@fontsource/balsamiq-sans/400.css";
+import "@fontsource/balsamiq-sans/700.css";
+import "@fontsource/pangolin/400.css";
 import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { kindergarten } from "@/data/kindergarten";
@@ -41,7 +42,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#87ceeb",
+  themeColor: "#83ccf4",
   colorScheme: "only light",
 };
 

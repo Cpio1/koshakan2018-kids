@@ -25,7 +25,7 @@ export function Thumb({
       type="button"
       onClick={onOpen}
       aria-label={label}
-      className={`group relative block w-full overflow-hidden bg-mint ring-4 ring-white shadow-[0_12px_26px_-14px_rgba(41,73,54,0.55)] transition-transform duration-300 hover:-translate-y-1 ${className}`}
+      className={`group relative block w-full overflow-hidden bg-mint ring-[5px] ring-white shadow-[0_14px_28px_-14px_rgba(26,108,156,0.55)] transition-transform duration-300 hover:-translate-y-1 hover:rotate-[-0.6deg] ${className}`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img

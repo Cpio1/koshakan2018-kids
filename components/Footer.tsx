@@ -3,7 +3,7 @@
 import { ArrowUp, Phone } from "lucide-react";
 import { kindergarten } from "@/data/kindergarten";
 import { scrollToSection } from "@/lib/scroll";
-import { Pic, img } from "./Decorations";
+import { Pic } from "./Decorations";
 import { useLang } from "./LanguageProvider";
 import { InstagramIcon } from "./ui/BrandIcons";
 
@@ -14,8 +14,8 @@ export function Footer() {
     <footer className="bg-ink text-white">
       <div className="mx-auto flex max-w-[1240px] flex-col items-center gap-3 px-4 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] text-center sm:px-6 lg:flex-row lg:justify-between lg:gap-6 lg:px-10 lg:pt-2 lg:pb-5 lg:text-left">
         <div className="flex items-center gap-2.5">
-          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-white/95 ring-2 ring-grass">
-            <Pic src={img.ewe} size={32} />
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[radial-gradient(circle_at_50%_35%,#fff6cf,#f9d849)] ring-2 ring-white">
+            <Pic src="/images/mascots/ewe.webp" size={28} />
           </span>
           <span className="leading-tight">
             <span className="block font-display text-[16px] font-bold">
@@ -52,7 +52,7 @@ export function Footer() {
               scrollToSection("top");
             }}
             aria-label={t.footer.toTop}
-            className="grid size-10 shrink-0 place-items-center rounded-full bg-sun text-ink shadow-[0_4px_0_#e0b43a] transition-transform hover:-translate-y-0.5"
+            className="grid size-10 shrink-0 place-items-center rounded-full bg-sun text-ink shadow-[0_4px_0_#d9b31e] transition-transform hover:-translate-y-0.5"
           >
             <ArrowUp className="size-5" aria-hidden="true" />
           </a>

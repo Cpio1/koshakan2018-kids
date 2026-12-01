@@ -41,13 +41,13 @@ export function MobileGallery({ photos, onOpen, altFor }: { photos: GalleryPhoto
     <div className="lg:hidden">
       <div
         ref={track}
-        className="no-scrollbar -mx-1 flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain px-1 py-2"
+        className="no-scrollbar -mx-1.5 flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain py-2"
         aria-roledescription="carousel"
       >
         {Array.from({ length: pages }, (_, p) => (
           <ul
             key={p}
-            className={`grid w-full shrink-0 snap-start snap-always gap-2.5 sm:gap-4 ${cols === 2 ? "grid-cols-2" : "grid-cols-1"}`}
+            className={`grid w-full shrink-0 snap-start snap-always gap-2.5 px-1.5 sm:gap-4 ${cols === 2 ? "grid-cols-2" : "grid-cols-1"}`}
             aria-label={t.gallery.page(p + 1)}
           >
             {photos.slice(p * size, p * size + size).map((photo, k) => {

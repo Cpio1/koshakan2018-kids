@@ -25,11 +25,13 @@ export function Documents() {
     <section
       id="documents"
       aria-labelledby="documents-title"
-      className="section-screen relative isolate flex flex-col justify-center overflow-hidden bg-gradient-to-b from-[#f1f9fe] via-white to-[#eaf6fd] pt-6 pb-16 lg:pt-6 lg:pb-24"
+      className="section-screen relative isolate flex flex-col justify-center overflow-hidden bg-cream pt-6 pb-14 lg:pt-6 lg:pb-24"
     >
-      <Deco src={img.cloud} size={64} className="anim-drift top-[6%] left-[6%] opacity-80 max-lg:hidden" />
+      <div aria-hidden="true" className="deco blob-d -top-24 -right-20 size-[320px] bg-sky-soft lg:size-[420px]" />
+      <div aria-hidden="true" className="deco blob-c -bottom-24 -left-24 size-[280px] bg-mint lg:size-[360px]" />
+      <Deco src={img.cloud} size={60} className="anim-drift top-[7%] left-[6%] opacity-90 max-lg:hidden" />
       <Deco src={img.blossom} size={26} className="anim-sway right-[6%] bottom-[48px]" />
-      <Deco src={img.clover} size={24} className="anim-sway delay-2 bottom-[40px] left-[8%] max-lg:hidden" />
+      <Deco src={img.shamrock} size={24} className="anim-sway delay-2 bottom-[40px] left-[8%] max-lg:hidden" />
       <Deco src={img.butterfly} size={28} className="anim-flutter top-[12%] right-[10%] max-sm:hidden" />
 
       <div className="relative z-[1] mx-auto w-full max-w-[1100px] px-4 sm:px-6 lg:px-10">
@@ -45,7 +47,7 @@ export function Documents() {
         {documents.length ? <DocumentList /> : <DocumentsEmpty />}
       </div>
 
-      <Wave fill="#d8f0fb" variant={1} flip />
+      <Wave fill="#cdeefd" variant={1} flip />
     </section>
   );
 }
@@ -60,9 +62,9 @@ function DocumentList() {
             href={d.type === "pdf" ? asset(d.url) : d.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="paper group flex h-full items-center gap-3 rounded-[24px] p-3 ring-2 ring-sky/40 transition-transform duration-300 hover:-translate-y-1 lg:p-4"
+            className={`paper group flex h-full items-center gap-3 border-[3px] p-3 transition-transform duration-300 hover:-translate-y-1 lg:p-4 ${i % 2 ? "rounded-[16px_30px_16px_30px] border-grass" : "rounded-[30px_16px_30px_16px] border-sky"}`}
           >
-            <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-sun-soft lg:size-16">
+            <span className="blob-c grid size-14 shrink-0 place-items-center bg-sun-soft lg:size-16">
               <Pic src={i % 2 ? "/images/documents/folder-open.webp" : "/images/documents/folder.webp"} size={40} className="transition-transform group-hover:scale-110 lg:!size-12" />
             </span>
             <span className="min-w-0 flex-1">
@@ -86,16 +88,15 @@ function DocumentList() {
 function DocumentsEmpty() {
   const { t } = useLang();
   return (
-    <Reveal className="paper relative mx-auto flex max-w-[860px] flex-col items-center gap-4 overflow-hidden rounded-[30px] p-5 text-center ring-2 ring-sky/40 sm:flex-row sm:text-left lg:gap-8 lg:rounded-[40px] lg:p-8">
-      {/* Барашек с книгой и папками */}
-      <div aria-hidden="true" className="relative h-[120px] w-[170px] shrink-0 lg:h-[180px] lg:w-[230px]">
-        <svg className="deco inset-x-0 bottom-0 h-[30%] w-full" viewBox="0 0 200 50" preserveAspectRatio="none">
-          <ellipse cx="100" cy="36" rx="98" ry="14" fill="#ddf5c8" />
-        </svg>
-        <Deco src={img.ram} size={0} className="anim-bob bottom-[10%] left-[4%] !size-[96px] lg:!size-[140px]" />
-        <Deco src="/images/groups/open-book.webp" size={0} className="anim-sway right-[4%] bottom-[8%] !size-[52px] lg:!size-[74px]" />
-        <Deco src="/images/documents/folder.webp" size={0} className="anim-bob delay-2 top-[2%] right-[14%] !size-[38px] lg:!size-[54px]" />
-        <Deco src="/images/documents/page.webp" size={0} className="anim-sway delay-1 top-[0%] left-[30%] !size-[28px] lg:!size-[40px]" />
+    <Reveal className="paper relative mx-auto flex max-w-[860px] flex-col items-center gap-4 overflow-hidden rounded-[36px_36px_36px_12px] p-5 text-center border-[3px] border-sky sm:flex-row sm:text-left lg:gap-8 lg:rounded-[48px_48px_48px_16px] lg:p-8">
+      {/* Папки, книги и цветочки */}
+      <div aria-hidden="true" className="relative h-[120px] w-[180px] shrink-0 lg:h-[170px] lg:w-[240px]">
+        <div className="blob-c absolute inset-[8%_6%_4%_6%] bg-gradient-to-br from-sky-soft to-[#bfe6fb]" />
+        <Deco src="/images/documents/folder-open.webp" size={0} className="anim-bob bottom-[10%] left-[16%] !size-[54%]" />
+        <Deco src="/images/groups/books.webp" size={0} className="anim-bob delay-2 right-[4%] bottom-[4%] !size-[36%]" />
+        <Deco src="/images/documents/page.webp" size={0} className="anim-sway delay-1 top-[0%] right-[18%] !size-[26%]" />
+        <Deco src={img.tulip} size={0} className="anim-sway bottom-[0%] left-[0%] !size-[22%]" />
+        <Deco src={img.butterfly} size={0} className="anim-flutter top-[2%] left-[6%] !size-[18%]" />
       </div>
       <div className="min-w-0">
         <h3 className="flex items-center justify-center gap-2 font-display text-[18px] font-bold text-ink sm:justify-start lg:text-[22px]">

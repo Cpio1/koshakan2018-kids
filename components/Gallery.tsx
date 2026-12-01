@@ -5,6 +5,7 @@ import { Camera } from "lucide-react";
 import { galleryPhotos } from "@/data/gallery";
 import { kindergarten } from "@/data/kindergarten";
 import { Deco, Pic, Wave, img } from "./Decorations";
+import { FlowerGarland } from "./gallery/FlowerGarland";
 import { DesktopGallery } from "./gallery/DesktopGallery";
 import { Lightbox } from "./gallery/Lightbox";
 import { MobileGallery } from "./gallery/MobileGallery";
@@ -26,12 +27,16 @@ export function Gallery() {
     <section
       id="gallery"
       aria-labelledby="gallery-title"
-      className="section-screen relative isolate flex flex-col justify-center overflow-hidden bg-gradient-to-b from-cream via-[#fbfbe9] to-[#eef9e4] pt-6 pb-16 lg:pt-6 lg:pb-24"
+      className="section-screen relative isolate flex flex-col justify-center overflow-hidden bg-gradient-to-b from-mint via-[#eefaf1] to-sky-soft pt-6 pb-14 lg:pt-12 lg:pb-24"
     >
-      <Deco src={img.camera} size={34} className="anim-sway top-[7%] left-[5%] max-sm:hidden" />
-      <Deco src={img.butterfly} size={30} className="anim-flutter top-[10%] right-[7%] max-lg:hidden" />
-      <Deco src={img.tulip} size={30} className="anim-sway bottom-[44px] left-[4%] max-lg:hidden" />
-      <Deco src={img.chick} size={34} className="anim-hop right-[5%] bottom-[48px] max-lg:hidden" />
+      <div aria-hidden="true" className="deco blob-c -top-20 -left-24 size-[300px] bg-white/60 lg:size-[380px]" />
+      <div aria-hidden="true" className="deco blob-d -right-24 -bottom-24 size-[300px] bg-sky/25 lg:size-[400px]" />
+      <FlowerGarland />
+      <Deco src={img.camera} size={34} className="anim-sway top-[8%] left-[5%] max-sm:hidden" />
+      <Deco src={img.butterfly} size={30} className="anim-flutter top-[11%] right-[7%] max-lg:hidden" />
+      <Deco src={img.butterfly} size={22} className="anim-flutter delay-2 bottom-[70px] left-[44%] max-lg:hidden" />
+      <Deco src={img.tulip} size={30} className="anim-sway bottom-[44px] left-[3%] max-lg:hidden" />
+      <Deco src={img.sunflower} size={34} className="anim-sway delay-1 right-[3%] bottom-[44px] max-lg:hidden" />
 
       <div className="relative z-[1] mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-10">
         <SectionHeading
@@ -54,7 +59,7 @@ export function Gallery() {
       </div>
 
       <Lightbox photos={photos} index={index} onClose={close} onIndex={setIndex} altFor={altFor} />
-      <Wave fill="#f1f9fe" variant={3} />
+      <Wave fill="#fff8e7" variant={3} />
     </section>
   );
 }
@@ -63,9 +68,9 @@ export function Gallery() {
 function GalleryEmpty() {
   const { t } = useLang();
   const frames = [
-    { pic: img.house, bg: "from-sky-soft to-[#bfe6f6]", rot: "-rotate-6", extra: img.tree },
-    { pic: img.ewe, bg: "from-mint to-[#bfe6a2]", rot: "rotate-2", extra: img.tulip },
-    { pic: "/images/activities/dancer-girl.webp", bg: "from-sun-soft to-[#ffe390]", rot: "rotate-6", extra: "/images/activities/note.webp" },
+    { pic: img.kidsHands, ratio: 1.21, bg: "from-sky-soft to-[#b6e2fa]", rot: "-rotate-6", extra: img.tulip },
+    { pic: img.kidsBalloons, ratio: 1, bg: "from-sun-soft to-[#fbe38a]", rot: "rotate-2", extra: img.butterfly },
+    { pic: img.kidsCircle, ratio: 1.04, bg: "from-pink-soft to-[#f8c3d0]", rot: "rotate-6", extra: img.blossom },
   ];
   return (
     <Reveal className="mx-auto flex max-w-[960px] flex-col items-center gap-5 lg:flex-row lg:gap-10">
@@ -78,15 +83,15 @@ function GalleryEmpty() {
             }`}
           >
             <div className={`relative grid size-[86px] place-items-center overflow-hidden rounded-[12px] bg-gradient-to-b sm:size-[110px] lg:size-[168px] ${f.bg}`}>
-              <Pic src={f.pic} size={0} className="anim-bob !size-[60%]" />
+              <Pic src={f.pic} size={0} className="!h-[82%] !w-[86%]" />
               <Pic src={f.extra} size={0} className="anim-sway absolute right-[6%] bottom-[6%] !size-[28%]" />
             </div>
-            {i === 0 && <Deco src={img.cherry} size={26} className="-top-3 -left-2" />}
-            {i === 2 && <Deco src={img.star} size={24} className="anim-twinkle -top-3 -right-2" />}
+            {i === 0 && <Deco src={img.cherry} size={26} className="-top-3 -left-2 z-[2]" />}
+            {i === 2 && <Deco src={img.glowingStar} size={24} className="anim-twinkle -top-3 -right-2 z-[2]" />}
           </div>
         ))}
       </div>
-      <div className="paper max-w-[460px] rounded-[28px] p-4 text-center ring-2 ring-mint lg:p-6 lg:text-left">
+      <div className="paper max-w-[460px] rounded-[30px_30px_30px_10px] p-4 text-center border-[3px] border-grass lg:p-6 lg:text-left">
         <h3 className="font-display text-[19px] font-bold text-ink lg:text-[22px]">{t.gallery.emptyTitle}</h3>
         <p className="mt-1.5 text-[14.5px] leading-relaxed font-medium text-ink-soft lg:text-[16px]">{t.gallery.emptyText}</p>
         <a

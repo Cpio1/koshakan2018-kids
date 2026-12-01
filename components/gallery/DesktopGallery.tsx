@@ -7,7 +7,7 @@ import { useLang } from "../LanguageProvider";
 import { Dots } from "./Dots";
 import { Thumb } from "./Thumb";
 
-const SHAPES = ["rounded-[28px_14px_28px_14px]", "rounded-[14px_28px_14px_28px]", "rounded-[24px]"];
+const SHAPES = ["rounded-[34px_16px_34px_16px]", "rounded-[16px_34px_16px_34px]", "rounded-[28px]"];
 
 /** Десктоп: компактная сетка 3×2 с переключением страниц — размер не растёт при 30–50 фото */
 export function DesktopGallery({ photos, onOpen, altFor }: { photos: GalleryPhoto[]; onOpen: (i: number) => void; altFor: (i: number) => string }) {
@@ -34,7 +34,7 @@ export function DesktopGallery({ photos, onOpen, altFor }: { photos: GalleryPhot
             const photo = slice[k];
             const i = start + k;
             return (
-              <li key={k} className={`relative aspect-[16/10.5] max-h-[calc((100svh-var(--header-h)-290px)/2)] w-full ${photo ? "" : "invisible"}`}>
+              <li key={k} className={`relative aspect-[16/10.5] max-h-[calc((100svh-var(--header-h)-330px)/2)] w-full ${photo ? "" : "invisible"}`}>
                 {photo && (
                   <Thumb
                     photo={photo}
@@ -63,4 +63,4 @@ export function DesktopGallery({ photos, onOpen, altFor }: { photos: GalleryPhot
 }
 
 const navBtn =
-  "grid size-12 shrink-0 place-items-center rounded-full bg-white text-grass-deep shadow-[0_5px_0_#cfe8bd] ring-2 ring-mint transition-transform hover:-translate-y-0.5 active:translate-y-0";
+  "grid size-12 shrink-0 place-items-center rounded-full bg-white text-grass-deep shadow-[0_5px_0_#a6dd72] ring-2 ring-grass/50 transition-transform hover:-translate-y-0.5 active:translate-y-0";

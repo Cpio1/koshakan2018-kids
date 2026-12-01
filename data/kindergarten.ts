@@ -53,9 +53,8 @@ export type GroupAccent = "sun" | "sky" | "grass" | "orange";
 export type Group = {
   age: number;
   accent: GroupAccent;
-  /** Иллюстрация: барашек + предмет */
-  mascot: "ewe" | "ram";
-  prop: string;
+  /** Иллюстрации группы: главный предмет и два дополнительных */
+  art: { main: string; side: [string, string] };
   name: Localized;
   ageLabel: Localized;
   description: Localized;
@@ -65,8 +64,7 @@ export const groups: Group[] = [
   {
     age: 2,
     accent: "sun",
-    mascot: "ewe",
-    prop: "/images/decorations/butterfly.webp",
+    art: { main: "/images/groups/teddy.webp", side: ["/images/groups/nesting-dolls.webp", "/images/groups/yoyo.webp"] },
     name: { kz: "2 жас тобы", ru: "Группа 2 лет" },
     ageLabel: { kz: "жас", ru: "года" },
     description: {
@@ -77,8 +75,7 @@ export const groups: Group[] = [
   {
     age: 3,
     accent: "sky",
-    mascot: "ewe",
-    prop: "/images/decorations/tulip.webp",
+    art: { main: "/images/groups/balloons.webp", side: ["/images/groups/abc-blocks.webp", "/images/groups/toy-car.webp"] },
     name: { kz: "3 жас тобы", ru: "Группа 3 лет" },
     ageLabel: { kz: "жас", ru: "года" },
     description: {
@@ -89,8 +86,7 @@ export const groups: Group[] = [
   {
     age: 4,
     accent: "grass",
-    mascot: "ram",
-    prop: "/images/groups/books.webp",
+    art: { main: "/images/groups/palette.webp", side: ["/images/groups/crayon.webp", "/images/groups/framed-picture.webp"] },
     name: { kz: "4 жас тобы", ru: "Группа 4 лет" },
     ageLabel: { kz: "жас", ru: "года" },
     description: {
@@ -101,8 +97,7 @@ export const groups: Group[] = [
   {
     age: 5,
     accent: "orange",
-    mascot: "ram",
-    prop: "/images/groups/backpack.webp",
+    art: { main: "/images/groups/backpack.webp", side: ["/images/groups/books.webp", "/images/groups/puzzle.webp"] },
     name: { kz: "5 жас тобы", ru: "Группа 5 лет" },
     ageLabel: { kz: "жас", ru: "лет" },
     description: {
@@ -129,25 +124,25 @@ export const meals: Meal[] = [
   {
     id: "breakfast",
     name: { kz: "Таңғы ас", ru: "Завтрак" },
-    images: ["/images/nutrition/porridge.webp", "/images/nutrition/milk.webp"],
+    images: ["/images/nutrition/apple.webp", "/images/nutrition/pear.webp"],
     accent: "sun",
   },
   {
     id: "second-breakfast",
     name: { kz: "Екінші таңғы ас", ru: "Второй завтрак" },
-    images: ["/images/nutrition/apple.webp", "/images/nutrition/banana.webp"],
+    images: ["/images/nutrition/strawberry.webp", "/images/nutrition/cherries.webp"],
     accent: "grass",
   },
   {
     id: "lunch",
     name: { kz: "Түскі ас", ru: "Обед" },
-    images: ["/images/nutrition/soup.webp", "/images/nutrition/bread.webp"],
+    images: ["/images/nutrition/tangerine.webp", "/images/nutrition/green-apple.webp"],
     accent: "orange",
   },
   {
     id: "afternoon-snack",
     name: { kz: "Бесін ас", ru: "Полдник" },
-    images: ["/images/nutrition/pancakes.webp", "/images/nutrition/teapot.webp"],
+    images: ["/images/nutrition/peach.webp", "/images/nutrition/kiwi.webp"],
     accent: "sky",
   },
 ];
