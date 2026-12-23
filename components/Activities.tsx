@@ -88,7 +88,7 @@ export function Activities() {
         </ul>
       </div>
 
-      <Wave fill="#e8f7d8" variant={2} />
+      <Wave fill="#e3f4fd" variant={2} />
     </section>
   );
 }

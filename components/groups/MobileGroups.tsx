@@ -25,7 +25,10 @@ export function MobileGroups() {
                 </span>
               </span>
               <div className="px-1 pt-6 pb-1.5 text-center">
-                <h3 className={`font-display text-[14.5px] leading-tight font-bold ${a.text}`}>{g.name[lang]}</h3>
+                <h3 className={`font-display text-[14.5px] leading-tight font-bold ${a.text}`}>
+                  {g.name}{" "}
+                  <span className="block text-[13px] leading-tight text-ink">{g.stage[lang]}</span>
+                </h3>
                 <p className="mt-1 text-[12px] leading-snug font-medium text-ink-soft sm:text-[13.5px]">{g.description[lang]}</p>
               </div>
             </article>

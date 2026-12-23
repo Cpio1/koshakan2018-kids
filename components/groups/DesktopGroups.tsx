@@ -29,7 +29,10 @@ export function DesktopGroups() {
                 </span>
               </span>
               <div className="px-2 pt-11 pb-3 text-center">
-                <h3 className={`font-display text-[20px] font-bold ${a.text}`}>{g.name[lang]}</h3>
+                <h3 className={`font-display text-[20px] font-bold ${a.text}`}>
+                  {g.name}{" "}
+                  <span className="block text-[15px] leading-tight text-ink">{g.stage[lang]}</span>
+                </h3>
                 <p className="mt-1.5 text-[14px] leading-snug font-medium text-ink-soft xl:text-[15px]">{g.description[lang]}</p>
               </div>
             </article>

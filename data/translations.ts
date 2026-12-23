@@ -4,6 +4,7 @@
  * Структура объектов kz и ru должна совпадать (проверяется TypeScript).
  */
 import type { Lang } from "./kindergarten";
+import { parentsContent } from "./parents";
 
 export const DEFAULT_LANG: Lang = "kz";
 export const LANGS: Lang[] = ["kz", "ru"];
@@ -11,7 +12,7 @@ export const LANG_STORAGE_KEY = "koshakan2018-lang";
 /** Значение атрибута <html lang> */
 export const HTML_LANG: Record<Lang, string> = { kz: "kk", ru: "ru" };
 
-export const SECTION_IDS = ["about", "groups", "nutrition", "activities", "gallery", "documents", "contacts"] as const;
+export const SECTION_IDS = ["about", "groups", "nutrition", "activities", "parents", "gallery", "documents", "contacts"] as const;
 export type SectionId = (typeof SECTION_IDS)[number];
 
 const kz = {
@@ -22,6 +23,7 @@ const kz = {
     groups: "Топтар",
     nutrition: "Тамақтану",
     activities: "Үйірмелер",
+    parents: "Ата-аналарға",
     gallery: "Галерея",
     documents: "Құжаттар",
     contacts: "Байланыс",
@@ -111,6 +113,7 @@ const kz = {
       illustrationAlt: "Педагог балаларға суретті кітап көрсетіп отыр",
     },
   },
+  parents: parentsContent.kz,
   gallery: {
     eyebrow: "Галерея",
     title: "Галерея",
@@ -169,6 +172,7 @@ const ru: Dictionary = {
     groups: "Группы",
     nutrition: "Питание",
     activities: "Кружки",
+    parents: "Родителям",
     gallery: "Галерея",
     documents: "Документы",
     contacts: "Контакты",
@@ -257,6 +261,7 @@ const ru: Dictionary = {
       illustrationAlt: "Педагог показывает детям книжку с картинками",
     },
   },
+  parents: parentsContent.ru,
   gallery: {
     eyebrow: "Галерея",
     title: "Галерея",

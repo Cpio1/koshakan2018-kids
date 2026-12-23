@@ -44,8 +44,7 @@ export const mapLinks = {
 };
 
 /* ------------------------------------------------------------------ */
-/*  Группы. Официальные названия групп не предоставлены — используются */
-/*  нейтральные обозначения по возрасту.                               */
+/*  Группы: название (одинаковое на обоих языках) и ступень по возрасту */
 /* ------------------------------------------------------------------ */
 
 export type GroupAccent = "sun" | "sky" | "grass" | "orange";
@@ -55,7 +54,9 @@ export type Group = {
   accent: GroupAccent;
   /** Иллюстрации группы: главный предмет и два дополнительных */
   art: { main: string; side: [string, string] };
-  name: Localized;
+  name: string;
+  /** Ступень: младшая, средняя, старшая, предшкольная */
+  stage: Localized;
   ageLabel: Localized;
   description: Localized;
 };
@@ -65,7 +66,8 @@ export const groups: Group[] = [
     age: 2,
     accent: "sun",
     art: { main: "/images/groups/teddy.webp", side: ["/images/groups/nesting-dolls.webp", "/images/groups/yoyo.webp"] },
-    name: { kz: "2 жас тобы", ru: "Группа 2 лет" },
+    name: "«Айгөлек»",
+    stage: { kz: "Кіші топ", ru: "Младшая группа" },
     ageLabel: { kz: "жас", ru: "года" },
     description: {
       kz: "Дербестікке алғашқы қадамдар, қоршаған әлеммен танысу, ойын арқылы сөйлеу мен моториканы дамыту.",
@@ -76,7 +78,8 @@ export const groups: Group[] = [
     age: 3,
     accent: "sky",
     art: { main: "/images/groups/balloons.webp", side: ["/images/groups/abc-blocks.webp", "/images/groups/toy-car.webp"] },
-    name: { kz: "3 жас тобы", ru: "Группа 3 лет" },
+    name: "«Балапан»",
+    stage: { kz: "Орта топ", ru: "Средняя группа" },
     ageLabel: { kz: "жас", ru: "года" },
     description: {
       kz: "Білуге құмарлықты, қарым-қатынасты, қиял мен шығармашылық қабілеттерді дамыту.",
@@ -87,7 +90,8 @@ export const groups: Group[] = [
     age: 4,
     accent: "grass",
     art: { main: "/images/groups/palette.webp", side: ["/images/groups/crayon.webp", "/images/groups/framed-picture.webp"] },
-    name: { kz: "4 жас тобы", ru: "Группа 4 лет" },
+    name: "«Еркемай»",
+    stage: { kz: "Ересек топ", ru: "Старшая группа" },
     ageLabel: { kz: "жас", ru: "года" },
     description: {
       kz: "Ойлау қабілетін, зейінді, дербестікті және өзара әрекеттесу дағдыларын дамыту.",
@@ -98,7 +102,8 @@ export const groups: Group[] = [
     age: 5,
     accent: "orange",
     art: { main: "/images/groups/backpack.webp", side: ["/images/groups/books.webp", "/images/groups/puzzle.webp"] },
-    name: { kz: "5 жас тобы", ru: "Группа 5 лет" },
+    name: "«Күншуақ»",
+    stage: { kz: "Мектепалды топ", ru: "Предшкольная группа" },
     ageLabel: { kz: "жас", ru: "лет" },
     description: {
       kz: "Танымдық қабілеттерді, жауапкершілікті және әрі қарай оқуға қажетті дағдыларды дамыту.",

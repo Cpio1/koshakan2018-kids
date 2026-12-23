@@ -8,6 +8,7 @@ import { Groups } from "@/components/Groups";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Nutrition } from "@/components/Nutrition";
+import { ParentsSection } from "@/components/ParentsSection";
 import { SkipLink } from "@/components/SkipLink";
 
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
         <Groups />
         <Nutrition />
         <Activities />
+        <ParentsSection />
         <Gallery />
         <Documents />
         <Contacts />

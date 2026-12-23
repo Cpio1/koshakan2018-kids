@@ -46,10 +46,10 @@ export function Header() {
 function DesktopHeader({ active }: { active: string | null }) {
   const { t } = useLang();
   return (
-    <div className="hidden h-full w-full items-center gap-3 lg:flex">
+    <div className="hidden h-full w-full items-center gap-2 lg:flex xl:gap-3">
       <Logo />
       <nav aria-label={t.header.nav} className="mx-auto">
-        <ul className="flex items-center gap-0.5 xl:gap-1">
+        <ul className="flex items-center min-[1360px]:gap-1">
           {SECTION_IDS.map((id) => {
             const isActive = active === id;
             return (
@@ -61,7 +61,7 @@ function DesktopHeader({ active }: { active: string | null }) {
                     e.preventDefault();
                     scrollToSection(id);
                   }}
-                  className={`block rounded-full px-2.5 py-2 text-[14px] font-bold whitespace-nowrap transition-colors duration-200 xl:px-3.5 xl:text-[15px] ${
+                  className={`block rounded-full px-1 py-2 text-[13px] font-bold whitespace-nowrap transition-colors duration-200 xl:px-2 xl:text-[14px] min-[1360px]:px-3.5 min-[1360px]:text-[15px] ${
                     isActive
                       ? "bg-sun-soft text-ink ring-1 ring-sun"
                       : "text-ink-soft hover:bg-sky-soft hover:text-ink"
